@@ -18,5 +18,9 @@ create policy "Users can update their own exams" on public.exams for update to a
 drop policy if exists "Users can delete their own exams" on public.exams;
 create policy "Users can delete their own exams" on public.exams for delete to authenticated using ((select auth.uid()) = user_id);
 
--- Revoga permissões padrão amplas (inclusive TRUNCATE, REFERENCES e TRIGGER), que não são limitadas por RLS.\r\nrevoke all privileges on table public.exams from public, anon, authenticated;\r\n\r\n-- A autenticação e as políticas RLS limitam cada operação ao próprio user_id.\r\ngrant select, insert, update, delete on public.exams to authenticated;
+-- Revoga permissões padrão amplas (inclusive TRUNCATE, REFERENCES e TRIGGER), que não são limitadas por RLS.
+revoke all privileges on table public.exams from public, anon, authenticated;
+
+-- A autenticação e as políticas RLS limitam cada operação ao próprio user_id.
+grant select, insert, update, delete on public.exams to authenticated;
 
